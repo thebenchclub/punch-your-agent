@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Punch Your Agent — SEO & Content Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080706; --coal:#111010; --smoke:#1D1A19;
+  --red:#E63127; --red2:#C01E16;
+  --yellow:#FFC629; --yellow2:#E8A800;
+  --green:#7EC87A;
+  --text:#F0EAD9; --muted:#8A8078; --dim:#5A5450;
+  --border:rgba(255,255,255,.08); --card:rgba(255,255,255,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.65}
+a{color:var(--yellow);text-decoration:none}
+a:hover{text-decoration:underline}
+section[id]{scroll-margin-top:24px}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--coal);border-right:1px solid var(--border);padding:28px 0;
+}
+.sb-logo{padding:0 22px 24px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.sb-logo .name{font-family:'Archivo Black',sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:-.01em}
+.sb-logo .sub{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-top:4px}
+.sb-logo .badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,198,41,.1);border:1px solid rgba(255,198,41,.2);color:var(--yellow);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;padding:4px 10px;border-radius:6px}
+.sb-head{padding:6px 22px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:16px;margin-bottom:2px}
+.sidebar nav a{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 22px;font-size:13px;font-weight:500;color:#C4BBAE;
+  border-left:3px solid transparent;transition:all .15s;
+}
+.sidebar nav a:hover{color:#fff;background:rgba(255,255,255,.04);text-decoration:none;border-left-color:rgba(255,255,255,.15)}
+.sidebar nav a.active{color:var(--yellow);background:rgba(255,198,41,.06);border-left-color:var(--yellow)}
+.sidebar nav a.red-link{color:#F4A49F}
+.sidebar nav a.red-link:hover,.sidebar nav a.red-link.active{color:var(--red);border-left-color:var(--red);background:rgba(230,49,39,.06);text-decoration:none}
+.sidebar nav a.green-link{color:#A8D8A0}
+.sidebar nav a.green-link:hover,.sidebar nav a.green-link.active{color:var(--green);border-left-color:var(--green);background:rgba(126,200,122,.05);text-decoration:none}
+.sb-n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);min-width:22px}
+
+/* ── MAIN ── */
+.main{overflow-x:hidden}
+
+/* ── PAGE HEADER ── */
+.page-header{
+  padding:64px 64px 56px;border-bottom:1px solid var(--border);
+  background:
+    radial-gradient(ellipse 700px 400px at 0% 0%,rgba(230,49,39,.1) 0%,transparent 55%),
+    radial-gradient(ellipse 500px 300px at 100% 100%,rgba(255,198,41,.07) 0%,transparent 55%);
+}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.eyebrow.red{color:var(--red)}
+.eyebrow.green{color:var(--green)}
+.eyebrow.yellow{color:var(--yellow)}
+.page-header h1{font-family:'Archivo Black',sans-serif;font-size:54px;text-transform:uppercase;letter-spacing:-.025em;line-height:.88;margin-bottom:20px}
+.page-header h1 .r{color:var(--red)}
+.page-header h1 .y{color:var(--yellow)}
+.page-header .lede{font-size:17px;color:#C4BBAE;max-width:720px;line-height:1.75;margin-bottom:32px}
+.page-header .lede strong{color:var(--text);font-weight:600}
+
+/* strategy pillars */
+.pillars{display:flex;gap:16px;flex-wrap:wrap}
+.pillar{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:16px 20px;min-width:180px;flex:1;
+}
+.pillar .p-icon{font-size:22px;margin-bottom:8px}
+.pillar .p-label{font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
+.pillar .p-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── PAGE SECTIONS ── */
+.ps{padding:64px;border-bottom:1px solid var(--border)}
+.ps:last-child{border-bottom:0}
+.ps h2{font-family:'Archivo Black',sans-serif;font-size:34px;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;margin-bottom:8px}
+.ps .section-sub{font-size:14px;color:var(--muted);margin-bottom:40px;font-style:italic}
+
+/* ── COPY BLOCKS ── */
+.copy-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;margin-bottom:20px;overflow:hidden;
+}
+.copy-card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.02);gap:12px;flex-wrap:wrap;
+}
+.copy-card-head .field{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.copy-card-head .right{display:flex;align-items:center;gap:10px}
+.chars{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--yellow)}
+.badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.b-title{background:rgba(230,49,39,.15);color:var(--red);border:1px solid rgba(230,49,39,.25)}
+.b-meta{background:rgba(255,198,41,.12);color:var(--yellow);border:1px solid rgba(255,198,41,.22)}
+.b-body{background:rgba(255,255,255,.06);color:#C4BBAE;border:1px solid var(--border)}
+.b-h1{background:rgba(230,49,39,.15);color:var(--red);border:1px solid rgba(230,49,39,.25)}
+.b-h2{background:rgba(255,198,41,.12);color:var(--yellow);border:1px solid rgba(255,198,41,.22)}
+.b-search{background:rgba(126,200,122,.1);color:var(--green);border:1px solid rgba(126,200,122,.2)}
+.b-voice{background:rgba(255,198,41,.12);color:var(--yellow);border:1px solid rgba(255,198,41,.22)}
+.b-community{background:rgba(126,200,122,.1);color:var(--green);border:1px solid rgba(126,200,122,.2)}
+.copy-card-body{padding:20px 22px}
+.copy-text{font-size:15px;line-height:1.75;color:var(--text)}
+.copy-text.big{font-family:'Archivo Black',sans-serif;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.copy-text.mono{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--yellow);line-height:1.6}
+.copy-text.small{font-size:13px;color:#A09890}
+.note{
+  font-size:12px;color:var(--muted);font-style:italic;
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--border);
+  line-height:1.6;
+}
+.note strong{color:var(--text);font-style:normal}
+
+/* keyword pills */
+.kws{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.kw{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(126,200,122,.07);border:1px solid rgba(126,200,122,.18);color:var(--green);padding:4px 10px;border-radius:6px}
+.kw.intent{background:rgba(255,198,41,.07);border-color:rgba(255,198,41,.2);color:var(--yellow)}
+
+/* story examples */
+.story-list{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.story-ex{
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:10px;padding:16px 18px;
+}
+.story-ex .s-title{font-weight:700;font-size:14px;margin-bottom:4px;color:var(--text)}
+.story-ex .s-hook{font-size:13px;color:#A09890;line-height:1.5}
+.story-ex .s-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.story-ex .s-tag{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(230,49,39,.1);color:var(--red);border:1px solid rgba(230,49,39,.18);padding:2px 8px;border-radius:4px}
+.story-ex .s-tag.geo{background:rgba(255,198,41,.08);color:var(--yellow);border-color:rgba(255,198,41,.2)}
+.story-ex .s-tag.community{background:rgba(126,200,122,.08);color:var(--green);border-color:rgba(126,200,122,.2)}
+
+/* two col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* community section accent */
+.community-accent{
+  background:linear-gradient(135deg,rgba(230,49,39,.08) 0%,rgba(255,198,41,.06) 100%);
+  border:1px solid rgba(255,198,41,.15);
+}
+
+/* geo card */
+.geo-hood{
+  background:rgba(126,200,122,.04);border:1px solid rgba(126,200,122,.14);
+  border-radius:14px;padding:24px;margin-bottom:20px;
+}
+.geo-hood h4{font-family:'Archivo Black',sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:-.01em;color:var(--green);margin-bottom:4px}
+.geo-hood .hood-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+
+/* flywheel diagram */
+.flywheel{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  margin-bottom:28px;
+}
+.fw-step{padding:24px 20px;border-right:1px solid var(--border);position:relative}
+.fw-step:last-child{border-right:0}
+.fw-step .fw-num{font-family:'Archivo Black',sans-serif;font-size:36px;color:rgba(255,255,255,.07);line-height:1;margin-bottom:8px}
+.fw-step .fw-icon{font-size:24px;margin-bottom:10px}
+.fw-step h5{font-family:'Archivo Black',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+.fw-step p{font-size:12px;color:var(--muted);line-height:1.55}
+.fw-step .fw-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:10px;color:#fff}
+.fw-step:last-child .fw-arrow{display:none}
+
+/* big quote style */
+.big-quote{
+  font-family:'Permanent Marker',cursive;
+  font-size:clamp(22px,3vw,34px);
+  line-height:1.3;color:var(--text);
+  padding:28px 32px;
+  border-left:4px solid var(--red);
+  background:rgba(230,49,39,.06);
+  border-radius:0 12px 12px 0;
+  margin-bottom:20px;
+}
+.big-quote .attr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);display:block;margin-top:12px;font-style:normal}
+
+/* divider */
+.divider{height:1px;background:var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="name">🥊 Punch Your Agent</div>
+    <div class="sub">SEO + Content Strategy</div>
+    <div class="badge">😂 Comedy · Community · Houston</div>
+  </div>
+
+  <div class="sb-head">Strategy</div>
+  <nav>
+    <a href="#brief"><span class="sb-n">00</span> The Brief</a>
+    <a href="#flywheel"><span class="sb-n">01</span> The Flywheel</a>
+  </nav>
+
+  <div class="sb-head">Core Pages</div>
+  <nav>
+    <a href="#home"><span class="sb-n">02</span> Homepage</a>
+    <a href="#episodes"><span class="sb-n">03</span> Episodes</a>
+    <a href="#about"><span class="sb-n">04</span> About</a>
+    <a href="#submit"><span class="sb-n">05</span> Submit Your Story</a>
+    <a href="#hall-of-shame"><span class="sb-n">06</span> Hall of Shame</a>
+  </nav>
+
+  <div class="sb-head">GEO Story Pages</div>
+  <nav>
+    <a href="#geo-heights" class="green-link"><span class="sb-n">G1</span> The Heights</a>
+    <a href="#geo-katy" class="green-link"><span class="sb-n">G2</span> Katy</a>
+    <a href="#geo-montrose" class="green-link"><span class="sb-n">G3</span> Montrose</a>
+    <a href="#geo-eado" class="green-link"><span class="sb-n">G4</span> EaDo</a>
+    <a href="#geo-sugarland" class="green-link"><span class="sb-n">G5</span> Sugar Land</a>
+    <a href="#geo-woodlands" class="green-link"><span class="sb-n">G6</span> The Woodlands</a>
+  </nav>
+
+  <div class="sb-head">Technical</div>
+  <nav>
+    <a href="#search-intent"><span class="sb-n">T1</span> Search Intent Map</a>
+    <a href="#schema"><span class="sb-n">T2</span> Schema + Meta</a>
+  </nav>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- ══ PAGE HEADER ══ -->
+<div class="page-header">
+  <div class="eyebrow red">Punch Your Agent · Houston, TX</div>
+  <h1>Story-First.<br><span class="r">Community-Powered.</span><br><span class="y">Funny As Hell.</span></h1>
+  <p class="lede">
+    This is not a market data site. It is not a listings guide. It is a <strong>comedy storytelling show</strong> about the absurd, infuriating, and occasionally beautiful experience of buying and selling a home in Houston — told by the people who lived it.
+    The SEO strategy matches: own the searches no real estate brand will touch because they're all too scared to laugh at themselves.
+  </p>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="p-icon">😂</div>
+      <div class="p-label">Laughter First</div>
+      <div class="p-desc">Real estate is genuinely absurd. The show leans in.</div>
+    </div>
+    <div class="pillar">
+      <div class="p-icon">🙋</div>
+      <div class="p-label">Community Stories</div>
+      <div class="p-desc">Listeners submit. Hosts react. Houston recognizes itself.</div>
+    </div>
+    <div class="pillar">
+      <div class="p-icon">📍</div>
+      <div class="p-label">Hyper-Houston</div>
+      <div class="p-desc">Every story is anchored to a real neighborhood. GEO pages capture the search.</div>
+    </div>
+    <div class="pillar">
+      <div class="p-icon">🔍</div>
+      <div class="p-label">Search Nobody Owns</div>
+      <div class="p-desc">"Realtor horror stories Houston." Zero competition. Ours.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ THE BRIEF ══ -->
+<section class="ps" id="brief">
+  <div class="eyebrow red">Strategy · 00</div>
+  <h2>Why This Strategy Wins</h2>
+  <div class="section-sub">The real estate content space is saturated with data. It has almost no humanity, and almost no comedy. That's the gap.</div>
+
+  <div class="big-quote">
+    "Every person in Houston who's ever bought a house has a story. Most of them are hilarious. None of them are on Google."
+    <span class="attr">— The PYA content opportunity in one sentence</span>
+  </div>
+
+  <div class="two-col">
+    <div class="copy-card">
+      <div class="copy-card-head">
+        <span class="field">What People Are Searching For</span>
+        <span class="badge b-search">Real Searches</span>
+      </div>
+      <div class="copy-card-body">
+        <div class="kws">
+          <span class="kw">"my realtor was a nightmare"</span>
+          <span class="kw">"house hunting Houston story"</span>
+          <span class="kw">"bad real estate agent stories"</span>
+          <span class="kw">"funny realtor experiences"</span>
+          <span class="kw">"Houston home buying nightmare"</span>
+          <span class="kw">"worst real estate experience"</span>
+          <span class="kw">"realtor horror stories"</span>
+          <span class="kw">"buying a house stress funny"</span>
+          <span class="kw">"first time home buyer chaos"</span>
+          <span class="kw">"Houston house hunting problems"</span>
+        </div>
+        <div class="note"><strong>Nobody is serving these searches with quality content.</strong> The entire real estate content industry is busy writing "5 Tips for Buying Your First Home." PYA can own the emotional, funny, human side of this category entirely.</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-head">
+        <span class="field">What Makes This Rankable</span>
+        <span class="badge b-search">SEO Logic</span>
+      </div>
+      <div class="copy-card-body">
+        <div class="story-list">
+          <div class="story-ex">
+            <div class="s-title">Community-generated content</div>
+            <div class="s-hook">Listener stories = fresh, unique content Google can't find anywhere else. Every submission is original. That's the opposite of what AI content farms produce.</div>
+          </div>
+          <div class="story-ex">
+            <div class="s-title">Long dwell time</div>
+            <div class="s-hook">Funny stories make people read to the end. Google measures this. High dwell time = high ranking signal.</div>
+          </div>
+          <div class="story-ex">
+            <div class="s-title">Social sharing loop</div>
+            <div class="s-hook">People tag their agent in the story. Or their spouse. Or their group chat. Every share is a backlink signal and new audience.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ THE FLYWHEEL ══ -->
+<section class="ps" id="flywheel">
+  <div class="eyebrow red">Strategy · 01</div>
+  <h2>The Community Flywheel</h2>
+  <div class="section-sub">This is how PYA becomes the funniest community in Houston real estate — and the one Google rewards.</div>
+
+  <div class="flywheel">
+    <div class="fw-step">
+      <div class="fw-num">01</div>
+      <div class="fw-icon">😤</div>
+      <h5>Houston Gets Burned</h5>
+      <p>Someone has a wild, funny, infuriating house buying experience. They need to tell someone.</p>
+      <div class="fw-arrow">→</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">02</div>
+      <div class="fw-icon">📬</div>
+      <h5>They Submit It</h5>
+      <p>The "Submit Your Story" page captures it. Short form. Easy. Anonymous option available.</p>
+      <div class="fw-arrow">→</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">03</div>
+      <div class="fw-icon">🎙️</div>
+      <h5>Hosts React Live</h5>
+      <p>James and Tanya read it on the show. React. Roast it. Validate it. The submitter becomes the star.</p>
+      <div class="fw-arrow">→</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">04</div>
+      <div class="fw-icon">🔥</div>
+      <h5>Houston Shares It</h5>
+      <p>The submitter shares. Their friends share. Their agent sees it. The cycle repeats with new submissions.</p>
+    </div>
+  </div>
+
+  <div class="copy-card community-accent">
+    <div class="copy-card-head">
+      <span class="field">The Hall of Shame</span>
+      <span class="badge b-community">Signature Feature</span>
+    </div>
+    <div class="copy-card-body">
+      <div class="copy-text">The single most shareable thing PYA can build: a running, community-curated archive of Houston's wildest real estate stories, tagged by neighborhood, agent behavior, and chaos level. It lives at <span style="color:var(--yellow);font-family:'JetBrains Mono',monospace">punchyouragent.com/hall-of-shame</span> and it updates every week with new stories from the show. People will check it the way they check a scoreboard.</div>
+      <div class="note"><strong>Why it works for SEO:</strong> Fresh content every week. Neighborhood tags create internal links to GEO pages. Social sharing drives backlinks. "Houston real estate horror stories" becomes a search PYA literally owns because they built the archive.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     CORE PAGES
+══════════════════════ -->
+
+<!-- ── HOMEPAGE ── -->
+<section class="ps" id="home">
+  <div class="eyebrow red">Core Page · 02</div>
+  <h2>Homepage</h2>
+  <div class="section-sub">punchyouragent.com — The hook. Makes people laugh on the first scroll and stay for the story.</div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Title Tag</span><div class="right"><span class="chars">55 chars</span><span class="badge b-title">Title</span></div></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">Punch Your Agent | Houston's Funniest Real Estate Podcast</div>
+      <div class="note">Leading with the emotion — "Funniest" — instead of "Best" or "Most Honest." Nobody else is claiming funny. This is the differentiator that makes someone click over the three other results.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Meta Description</span><div class="right"><span class="chars">154 chars</span><span class="badge b-meta">Meta</span></div></div>
+    <div class="copy-card-body">
+      <div class="copy-text">Houston home buying is wild, stressful, and honestly kind of hilarious. We collect the stories nobody else will tell. New episodes weekly. Submit yours and hear it on the show.</div>
+      <div class="note">Ends with a CTA — "submit yours" — which is unusual for a meta description and makes people curious before they even click. The word "wild" signals entertainment, not a dry market report.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">H1 — Hero Headline</span><span class="badge b-h1">H1</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">Real Talk. Real Estate.<br>No BS.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Hero Sub-Copy</span><span class="badge b-body">Body</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text">Houston real estate is a full contact sport. The agent who never returns calls. The inspection that revealed a surprise swimming pool in the crawl space. The closing that fell apart because of a notary named Gary. We've heard every story — and we read them live on air, every single week.<br><br>This is the podcast for everyone who survived their Houston real estate experience and needs to laugh about it.</div>
+      <div class="note">No stats. No market data. The "Gary" detail is the kind of absurd specificity that makes people feel like they're already inside a community. That's the tone to match throughout.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Homepage Section — "What Happens Here"</span><span class="badge b-h2">H2</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">We Read Your Story on Air.</div>
+      <div class="copy-text" style="margin-top:14px">Every week, real Houstonians send us their real estate horror stories, plot twists, and accidental victories. James and Tanya read them live, react in real time, and somehow make the whole thing make sense. Submit yours. Your agent will never see it coming.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Homepage Section — Community Proof</span><span class="badge b-h2">H2</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">Houston Has Stories. We Have a Microphone.</div>
+      <div class="copy-text" style="margin-top:14px">From the Heights to Katy, from Sugar Land to EaDo — every neighborhood in this city has produced at least one house deal that should be a movie. We're making the podcast instead. Browse the archive, find your neighborhood, and see if your agent made the Hall of Shame.</div>
+      <div class="note">This section does double duty: it's warm community copy AND it's the internal link hub that connects to every GEO story page. "Find your neighborhood" is the CTA that drives traffic into the geo architecture.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Primary Search Keywords — Homepage</span><span class="badge b-search">Keywords</span></div>
+    <div class="copy-card-body">
+      <div class="kws">
+        <span class="kw">Houston real estate podcast</span>
+        <span class="kw intent">funny realtor stories Houston</span>
+        <span class="kw intent">Houston home buying stories</span>
+        <span class="kw intent">realtor horror stories Houston</span>
+        <span class="kw">Houston real estate humor</span>
+        <span class="kw intent">Houston house hunting nightmare</span>
+        <span class="kw">Houston housing market podcast</span>
+      </div>
+      <div class="note">Yellow = high emotional intent (someone venting, searching for community). Green = brand/topic keywords. Emotional intent searches have low competition and high conversion — people who search "realtor horror stories Houston" are exactly the audience who will submit a story and become superfans.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EPISODES ── -->
+<section class="ps" id="episodes">
+  <div class="eyebrow red">Core Page · 03</div>
+  <h2>Episodes</h2>
+  <div class="section-sub">punchyouragent.com/episodes — Where stories live. Every episode title is a search result waiting to happen.</div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Title Tag + Meta</span><div class="right"><span class="badge b-title">Title</span></div></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">All Episodes | Punch Your Agent — Houston Real Estate Stories</div>
+      <div class="copy-text small" style="margin-top:12px">Meta: 47 episodes of Houston real estate chaos, comedy, and community. Browse by neighborhood or just start with the one where the inspection revealed a trampoline in the attic.</div>
+      <div class="note">The "trampoline in the attic" detail makes the meta description memorable and shareable. People will screenshot it. That's the goal.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Page H1 + Intro</span><span class="badge b-h1">H1</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">47 Episodes. Every One a Story.</div>
+      <div class="copy-text" style="margin-top:14px">Some of them are funny. Some of them will make you feel genuinely better about whatever your agent put you through. A few of them will make you angry on behalf of a complete stranger in Katy. All of them are true. Browse below or search by neighborhood — every episode is tagged to where the story happened.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Episode Title Formula — The SEO Engine</span><span class="badge b-body">Template</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text mono">[The Thing That Happened] in [Houston Neighborhood] — Ep. [#]</div>
+      <div class="divider"></div>
+      <div class="story-list">
+        <div class="story-ex">
+          <div class="s-title">"The Agent Who Showed Us the Wrong House for Six Weeks — Ep. 48"</div>
+          <div class="s-hook">Ranks for: "bad real estate agent story" "Houston realtor nightmare" — pure search gold because it's specific, human, and sounds insane.</div>
+          <div class="s-tags"><span class="s-tag">Story-driven</span><span class="s-tag geo">Any neighborhood</span></div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">"She Bought a House in Katy Without Seeing It First. Here's What Happened. — Ep. 49"</div>
+          <div class="s-hook">Ranks for: "buying a house without seeing it first" "Katy TX real estate" — the neighborhood anchor captures geo search, the story captures curiosity clicks.</div>
+          <div class="s-tags"><span class="s-tag">Story-driven</span><span class="s-tag geo">Katy</span></div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">"The Heights Open House That Turned Into a Bidding War Comedy — Ep. 50"</div>
+          <div class="s-hook">Ranks for: "Houston Heights home buying" "Houston bidding war story" — people who went through a Heights bidding war will find this immediately.</div>
+          <div class="s-tags"><span class="s-tag">Story-driven</span><span class="s-tag geo">The Heights</span></div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">"My First House Was a Lie: A Montrose Disclosure Horror Story — Ep. 51"</div>
+          <div class="s-hook">Ranks for: "seller disclosure problems Houston" "Montrose real estate story" — the word "lie" is emotionally charged and gets clicks from people who felt deceived.</div>
+          <div class="s-tags"><span class="s-tag">Story-driven</span><span class="s-tag geo">Montrose</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="ps" id="about">
+  <div class="eyebrow red">Core Page · 04</div>
+  <h2>About the Show</h2>
+  <div class="section-sub">punchyouragent.com/about — Where the origin story lives. Builds trust and community identity simultaneously.</div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Title Tag + Meta</span><div class="right"><span class="badge b-title">Title</span></div></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">About Punch Your Agent | Houston's Real Estate Storytelling Podcast</div>
+      <div class="copy-text small" style="margin-top:12px">Meta: Punch Your Agent is the Houston podcast where real people tell real stories about buying, selling, and surviving the most chaotic real estate market in America. We laugh so you don't cry.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">H1 + Origin Story</span><span class="badge b-h1">H1</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">We Started This Because Someone Had to.</div>
+      <div class="copy-text" style="margin-top:16px">Houston is the fourth largest city in America. It has more real estate transactions per year than most states. It has no zoning laws, a flood plain that covers half the metro, and more real estate agents per capita than almost anywhere in the country.<br><br>It should have a storytelling show. It didn't. We fixed that.<br><br>Punch Your Agent is the place where Houston buyers, sellers, investors, and the occasional genuinely confused first-timer come to share what actually happened — not the version you tell the lender, the version you tell your friends at dinner. The version with the part where the inspector found a family of raccoons in the attic and the seller pretended not to know. That version.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Host Intro Copy — Brand Voice</span><span class="badge b-body">Body</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text"><strong style="color:var(--text)">James Rivera</strong> has bought two homes in Houston and survived both. He started this show because he was furious about the first experience and found the second one genuinely hilarious in retrospect. He has strong opinions about earnest money, weak opinions about granite countertops, and believes the real estate industry's greatest product is manufactured urgency.<br><br><strong style="color:var(--text)">Tanya Williams</strong> spent six years inside a Houston title company watching deals collapse in real time. She left to start talking about it publicly. She can spot a commission-driven recommendation from a mile away, she laughs at herself first, and she's never met a closing document she couldn't make funny.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Community Manifesto — The "Why We Exist" Block</span><span class="badge b-community">Community</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">Your Story Belongs on This Show.</div>
+      <div class="copy-text" style="margin-top:14px">If you've bought, sold, tried to buy, tried to sell, or stood outside an open house in Houston and cried a little — this is your community. We're not here to give advice. We're here to prove you're not alone, that what happened to you also happened to twelve other people in Katy, and that the whole thing is actually kind of hilarious from the right distance.<br><br>Submit your story. We read everything. The best ones end up on the show.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUBMIT YOUR STORY ── -->
+<section class="ps" id="submit">
+  <div class="eyebrow red">Core Page · 05</div>
+  <h2>Submit Your Story</h2>
+  <div class="section-sub">punchyouragent.com/submit — The community engine. This page is the flywheel starter. Every submission is a potential episode, a backlink, and a new superfan.</div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Title Tag + Meta</span><div class="right"><span class="badge b-title">Title</span></div></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">Submit Your Houston Real Estate Story | Punch Your Agent</div>
+      <div class="copy-text small" style="margin-top:12px">Meta: Did your Houston real estate deal go sideways? Hilariously, painfully, or both? Submit your story and it might end up on the podcast. Anonymous submissions welcome. Agents' names changed to protect the guilty.</div>
+      <div class="note">"Agents' names changed to protect the guilty" — this one line tells people they can be honest without consequences. It removes the #1 reason people don't submit. It's also funny, which is on brand.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">H1 + Page Intro</span><span class="badge b-h1">H1</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">Tell Us What Really Happened.</div>
+      <div class="copy-text" style="margin-top:14px">Not the version you told your mom. Not the version you put in the Zillow review. The real one. The one with the part where things went off the rails in a way that was technically your fault but also obviously not your fault.<br><br>We read every submission. The ones that make us laugh, gasp, or say "wait — that's legal?" end up on the show. Your name stays as private as you want it. Your agent's mistakes do not.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Form Field Labels — Brand Voice</span><span class="badge b-voice">Copy</span></div>
+    <div class="copy-card-body">
+      <div class="story-list">
+        <div class="story-ex">
+          <div class="s-title">Label: "What neighborhood did this happen in?"</div>
+          <div class="s-hook">Not "Location" — this makes it feel like you're already telling the story. It also populates the geo tags automatically.</div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">Label: "Give us the one-sentence version first."</div>
+          <div class="s-hook">Forces a hook. The best hooks become episode titles and social media posts.</div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">Label: "Now give us the whole thing. Don't hold back."</div>
+          <div class="s-hook">The main story field. "Don't hold back" does a lot of work — it signals permission to be honest and funny simultaneously.</div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">Label: "How do you want to be credited? (Or not?)"</div>
+          <div class="s-hook">First name only / Anonymous / Full name — framed as a choice, not a form field. Feels personal.</div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">Submit Button: "Send It. Let Houston Hear This."</div>
+          <div class="s-hook">Not "Submit." Not "Send." Community-first language that makes the click feel like sharing, not filing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Confirmation Page Copy — After Submission</span><span class="badge b-community">Community</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">We Got It. Houston Will Hear This.</div>
+      <div class="copy-text" style="margin-top:14px">Your story is in the queue. We read everything personally — no bots, no interns, just two people who genuinely want to know what happened. If yours makes the show, we'll reach out before we air it.<br><br>While you wait, check the Hall of Shame. Your neighborhood probably already has a few entries.</div>
+      <div class="note">The confirmation page is the most underused conversion surface on any website. This copy keeps the reader engaged, drives them to the Hall of Shame (more dwell time), and makes them feel personally seen. All three are wins.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HALL OF SHAME ── -->
+<section class="ps" id="hall-of-shame">
+  <div class="eyebrow red">Core Page · 06</div>
+  <h2>The Hall of Shame</h2>
+  <div class="section-sub">punchyouragent.com/hall-of-shame — The archive. The scoreboard. The most shareable page on the site.</div>
+
+  <div class="copy-card community-accent">
+    <div class="copy-card-head"><span class="field">Why This Page Exists</span><span class="badge b-community">Signature Feature</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text">This is the community archive — a growing, browsable, endlessly entertaining collection of Houston real estate stories pulled from the show. Every entry links back to the episode it came from. Every entry is tagged by neighborhood, story type, and chaos level. It updates every week.<br><br>People will share individual entries. People will tag their friends. People will send it to their agent. People will check it every week the way they check a Yelp page they've been waiting to review.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Title Tag + Meta</span><div class="right"><span class="badge b-title">Title</span></div></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">Houston Real Estate Hall of Shame | Punch Your Agent</div>
+      <div class="copy-text small" style="margin-top:12px">Meta: The community archive of Houston's wildest real estate stories. Browse by neighborhood, sort by chaos level, and find out if your deal was actually as bad as you thought. (It was.)</div>
+      <div class="note">"Sort by chaos level" — this tells people there's a real content experience here, not just a list. It creates anticipation. The parenthetical "(It was.)" is the brand voice in two words.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">H1 + Page Intro</span><span class="badge b-h1">H1</span></div>
+    <div class="copy-card-body">
+      <div class="copy-text big">Houston's Greatest Real Estate Disasters. Alphabetical by Neighborhood.</div>
+      <div class="copy-text" style="margin-top:14px">These are real stories from real Houstonians who survived their real estate experience and were brave enough to tell us what actually happened. They have been read on air, reacted to in real time, and certified hilarious by at least two people who should know better.<br><br>Browse by neighborhood. Sort by chaos. Search by what went wrong. Or just start reading and see how long before you find something that happened to you too.</div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Story Entry Format — Each Card</span><span class="badge b-body">Template</span></div>
+    <div class="copy-card-body">
+      <div class="story-list">
+        <div class="story-ex">
+          <div class="s-title">"The agent sent us to an open house that wasn't our listing. Three times."</div>
+          <div class="s-hook">Submitted by: D.T. · Neighborhood: The Heights · Chaos Level: 🔥🔥🔥 · Heard on: Ep. 47</div>
+          <div class="s-tags"><span class="s-tag">Agent Failure</span><span class="s-tag geo">The Heights</span><span class="s-tag community">Community Pick</span></div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">"We discovered the 'bonus room' was a converted garage with no permit. We had already moved in."</div>
+          <div class="s-hook">Submitted by: Anonymous · Neighborhood: Katy · Chaos Level: 🔥🔥🔥🔥🔥 · Heard on: Ep. 43</div>
+          <div class="s-tags"><span class="s-tag">Disclosure Drama</span><span class="s-tag geo">Katy</span></div>
+        </div>
+        <div class="story-ex">
+          <div class="s-title">"The seller cried at the closing table and asked if they could stay one more week. My agent said yes. Without asking me."</div>
+          <div class="s-hook">Submitted by: M.G. · Neighborhood: Montrose · Chaos Level: 🔥🔥🔥 · Heard on: Ep. 39</div>
+          <div class="s-tags"><span class="s-tag">Closing Chaos</span><span class="s-tag geo">Montrose</span><span class="s-tag community">Fan Favorite</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     GEO PAGES
+══════════════════════ -->
+
+<!-- ── THE HEIGHTS ── -->
+<section class="ps" id="geo-heights">
+  <div class="eyebrow green">GEO Story Page · G1</div>
+  <h2>The Heights</h2>
+  <div class="section-sub">punchyouragent.com/stories/houston-heights — Not a market guide. A story archive. Every story happened here.</div>
+
+  <div class="geo-hood">
+    <h4>The Heights</h4>
+    <div class="hood-sub">Story themes: Bidding war chaos · Victorian surprises · Neighbor drama · "We overpaid and we know it"</div>
+
+    <div class="copy-card" style="margin-bottom:16px">
+      <div class="copy-card-head"><span class="field">Title Tag</span><div class="right"><span class="badge b-title">Title</span></div></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">Houston Heights Real Estate Stories | Punch Your Agent</div>
+        <div class="copy-text small" style="margin-top:10px">Meta: The Heights produces more great real estate stories per block than anywhere else in Houston. Browse the archive, hear the chaos, and find out if your experience was normal. (It wasn't.)</div>
+      </div>
+    </div>
+
+    <div class="copy-card" style="margin-bottom:16px">
+      <div class="copy-card-head"><span class="field">Page H1 + Intro</span><span class="badge b-h1">H1</span></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">The Heights: Where Everyone Wants to Live and Half of Them Have a Story About Why It Almost Didn't Happen.</div>
+        <div class="copy-text" style="margin-top:14px">The Heights is Houston's most competitive neighborhood and its most story-rich. The bidding wars. The Victorian houses that look perfect until someone opens a wall. The neighbor who's lived there for forty years and has opinions. The weekend open houses that turn into mild chaos. We've collected them all.<br><br>If your Heights deal went sideways, went great, or went somewhere in between — your story is welcome here. Browse what's already in the archive below, or submit yours and add to the legend.</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-head"><span class="field">Heights Story Search Keywords</span><span class="badge b-search">Keywords</span></div>
+      <div class="copy-card-body">
+        <div class="kws">
+          <span class="kw intent">Houston Heights house buying story</span>
+          <span class="kw intent">buying a house in the Heights Houston</span>
+          <span class="kw">Houston Heights bidding war</span>
+          <span class="kw intent">Houston Heights real estate experience</span>
+          <span class="kw intent">Heights Houston open house chaos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── KATY ── -->
+<section class="ps" id="geo-katy">
+  <div class="eyebrow green">GEO Story Page · G2</div>
+  <h2>Katy</h2>
+  <div class="section-sub">punchyouragent.com/stories/katy-tx — The suburb that always has something going on.</div>
+
+  <div class="geo-hood">
+    <h4>Katy, TX</h4>
+    <div class="hood-sub">Story themes: New construction surprises · Builder drama · MUD tax shock · "We moved here for the schools"</div>
+
+    <div class="copy-card" style="margin-bottom:16px">
+      <div class="copy-card-head"><span class="field">Title Tag + Meta</span><div class="right"><span class="badge b-title">Title</span></div></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">Katy TX Real Estate Stories | Punch Your Agent</div>
+        <div class="copy-text small" style="margin-top:10px">Meta: Katy is growing fast and producing great stories even faster. New construction surprises, builder negotiations gone wrong, and the universal Katy experience of opening your first tax bill. Browse the archive.</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-head"><span class="field">Page H1 + Intro</span><span class="badge b-h1">H1</span></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">Katy: The Suburb That Keeps Giving. Mostly Houses. Sometimes Stories.</div>
+        <div class="copy-text" style="margin-top:14px">People move to Katy for the schools, the space, and the community. They stay to tell stories about the builder who promised them a finished backyard in April and delivered a mud pit in November, the upgrade package that turned out to cost more than the house, and the HOA letter they received three days after closing.<br><br>Katy is good. Katy is also a lot. Every story in this archive proves it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MONTROSE ── -->
+<section class="ps" id="geo-montrose">
+  <div class="eyebrow green">GEO Story Page · G3</div>
+  <h2>Montrose</h2>
+  <div class="section-sub">punchyouragent.com/stories/montrose — Houston's most character-rich neighborhood produces accordingly character-rich stories.</div>
+
+  <div class="geo-hood">
+    <h4>Montrose</h4>
+    <div class="hood-sub">Story themes: Quirky sellers · Renovation discoveries · The character of old houses · "I knew going in, I didn't know how much going in"</div>
+
+    <div class="copy-card" style="margin-bottom:16px">
+      <div class="copy-card-head"><span class="field">Title Tag + Meta</span><div class="right"><span class="badge b-title">Title</span></div></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">Montrose Houston Real Estate Stories | Punch Your Agent</div>
+        <div class="copy-text small" style="margin-top:10px">Meta: Montrose is Houston's most eclectic neighborhood and its stories match. Vintage homes with vintage surprises, sellers with strong personalities, and the unmistakable feeling of "I love this place and I have absolutely no idea what I've gotten into."</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-head"><span class="field">Page H1 + Intro</span><span class="badge b-h1">H1</span></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">Montrose: Every House Has a Past. Some of Them Tell You About It.</div>
+        <div class="copy-text" style="margin-top:14px">Montrose houses have character. The sellers have character. The neighbors definitely have character. Buying in Montrose means falling in love with a house that has a story before you even arrive — and then discovering that story is longer and weirder than you expected once you start renovating.<br><br>These are the stories of people who bought in, found out, and are mostly glad they did.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EADO ── -->
+<section class="ps" id="geo-eado">
+  <div class="eyebrow green">GEO Story Page · G4</div>
+  <h2>EaDo</h2>
+  <div class="section-sub">punchyouragent.com/stories/eado — Houston's most talked-about up-and-coming neighborhood. Stories to match.</div>
+
+  <div class="geo-hood">
+    <h4>EaDo (East Downtown)</h4>
+    <div class="hood-sub">Story themes: "Is this neighborhood safe?" anxiety · Finding a gem · The investor next door · Game day chaos as a homeowner</div>
+
+    <div class="copy-card">
+      <div class="copy-card-head"><span class="field">Title Tag + Meta + H1</span><div class="right"><span class="badge b-title">Title</span></div></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">EaDo Houston Real Estate Stories | Punch Your Agent</div>
+        <div class="copy-text small" style="margin-top:10px">Meta: EaDo buyers are a specific kind of Houstonian — brave, optimistic, and full of opinions about the neighborhood's potential. Their real estate stories are the same. Browse the EaDo archive.</div>
+        <div class="divider"></div>
+        <div class="copy-text big">EaDo: You Saw the Potential. Your Story Starts There.</div>
+        <div class="copy-text" style="margin-top:14px">Everyone who bought in EaDo made a bet. Some of those bets came with surprises — the unit above yours that turns out to be a short-term rental for Astros games, the developer next door who broke ground three weeks after you closed, the flood that hit the street but not your specific address and you still lost sleep over it for a week.<br><br>EaDo stories are optimistic, complicated, and always interesting. Find yours in the archive below.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUGAR LAND ── -->
+<section class="ps" id="geo-sugarland">
+  <div class="eyebrow green">GEO Story Page · G5</div>
+  <h2>Sugar Land</h2>
+  <div class="section-sub">punchyouragent.com/stories/sugar-land — Fort Bend's finest. Stories from one of Houston's most family-driven suburbs.</div>
+
+  <div class="geo-hood">
+    <h4>Sugar Land</h4>
+    <div class="hood-sub">Story themes: HOA power moves · Master-planned community quirks · The school district calculus · "We thought this would be simple"</div>
+
+    <div class="copy-card">
+      <div class="copy-card-head"><span class="field">Title Tag + Meta + H1</span><div class="right"><span class="badge b-title">Title</span></div></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">Sugar Land TX Real Estate Stories | Punch Your Agent</div>
+        <div class="copy-text small" style="margin-top:10px">Meta: Sugar Land is one of Houston's most polished suburbs. It is also, as anyone who's dealt with its HOA can confirm, full of stories. Browse the archive and find your community.</div>
+        <div class="divider"></div>
+        <div class="copy-text big">Sugar Land: Nice Neighborhood. Great Stories.</div>
+        <div class="copy-text" style="margin-top:14px">Sugar Land attracts families who want the full package — great schools, safe streets, beautiful master-planned communities, and the subtle terror of an HOA that has opinions about your mailbox color. The stories from Sugar Land are less about chaos and more about the quietly relatable experience of buying in a place that seems perfect and discovering that "perfect" comes with a very detailed welcome packet.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE WOODLANDS ── -->
+<section class="ps" id="geo-woodlands">
+  <div class="eyebrow green">GEO Story Page · G6</div>
+  <h2>The Woodlands</h2>
+  <div class="section-sub">punchyouragent.com/stories/the-woodlands — Houston's most planned suburb. The planning does not prevent stories.</div>
+
+  <div class="geo-hood">
+    <h4>The Woodlands</h4>
+    <div class="hood-sub">Story themes: The commute reality check · Corporate relocation culture shock · "I thought I knew what I was getting into" · Luxury expectations vs. reality</div>
+
+    <div class="copy-card">
+      <div class="copy-card-head"><span class="field">Title Tag + Meta + H1</span><div class="right"><span class="badge b-title">Title</span></div></div>
+      <div class="copy-card-body">
+        <div class="copy-text big">The Woodlands TX Real Estate Stories | Punch Your Agent</div>
+        <div class="copy-text small" style="margin-top:10px">Meta: The Woodlands is beautiful, polished, and further from downtown than it looks on a map. The stories from people who discovered that last part after closing are especially good. Browse the archive.</div>
+        <div class="divider"></div>
+        <div class="copy-text big">The Woodlands: It's Perfect. The Commute Is Not.</div>
+        <div class="copy-text" style="margin-top:14px">The Woodlands is the kind of place that makes every real estate video look incredible and every drive to downtown Houston feel longer than it appeared on Google Maps. The stories here are about people who made a well-researched decision and then discovered one thing their research did not fully capture — whether that was the commute, the township governance structure, or what it actually costs to maintain a house in a neighborhood where everyone's lawn is that good.<br><br>No shade. Great neighborhood. Great stories. Browse below.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     TECHNICAL
+══════════════════════ -->
+<section class="ps" id="search-intent">
+  <div class="eyebrow red">Technical · T1</div>
+  <h2>Search Intent Map</h2>
+  <div class="section-sub">The searches PYA should own — grouped by emotional state, not keyword volume.</div>
+
+  <div class="two-col">
+    <div>
+      <div class="copy-card" style="margin-bottom:16px">
+        <div class="copy-card-head"><span class="field">😤 The Venter</span><span class="badge b-search">High Intent</span></div>
+        <div class="copy-card-body">
+          <div class="copy-text small" style="margin-bottom:12px">Just had a terrible experience. Searching to feel less alone. Highly likely to submit a story.</div>
+          <div class="kws">
+            <span class="kw intent">"my real estate agent was terrible"</span>
+            <span class="kw intent">"worst home buying experience"</span>
+            <span class="kw intent">"realtor horror story"</span>
+            <span class="kw intent">"Houston realtor nightmare"</span>
+            <span class="kw intent">"buying a house was a disaster"</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-card-head"><span class="field">😰 The Anxious Buyer</span><span class="badge b-search">Pre-purchase</span></div>
+        <div class="copy-card-body">
+          <div class="copy-text small" style="margin-bottom:12px">About to buy. Terrified. Looking for stories from people who survived it.</div>
+          <div class="kws">
+            <span class="kw intent">"first time buying a house Houston"</span>
+            <span class="kw intent">"what is it really like to buy a house"</span>
+            <span class="kw intent">"house hunting Houston experience"</span>
+            <span class="kw intent">"what nobody tells you about buying a house"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="copy-card" style="margin-bottom:16px">
+        <div class="copy-card-head"><span class="field">😂 The Retrospective Laugher</span><span class="badge b-search">Community Gold</span></div>
+        <div class="copy-card-body">
+          <div class="copy-text small" style="margin-bottom:12px">It's over. They survived. Now it's funny. Most likely to share and submit.</div>
+          <div class="kws">
+            <span class="kw intent">"funny real estate stories"</span>
+            <span class="kw intent">"house buying funny moments"</span>
+            <span class="kw intent">"real estate is hilarious"</span>
+            <span class="kw intent">"Houston home buying chaos"</span>
+            <span class="kw">real estate podcast comedy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-card-head"><span class="field">🏘️ The Neighborhood Searcher</span><span class="badge b-search">GEO Intent</span></div>
+        <div class="copy-card-body">
+          <div class="copy-text small" style="margin-bottom:12px">Researching a specific neighborhood. Wants real perspective, not a sales pitch.</div>
+          <div class="kws">
+            <span class="kw">"what is it really like to live in [neighborhood]"</span>
+            <span class="kw">"buying in [neighborhood] Houston experience"</span>
+            <span class="kw">"[neighborhood] Houston real estate stories"</span>
+            <span class="kw">"[neighborhood] Houston honest review"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps" id="schema">
+  <div class="eyebrow red">Technical · T2</div>
+  <h2>Schema + Meta Template</h2>
+  <div class="section-sub">Copy-paste head tags. The PodcastSeries schema is the most important — it tells Google exactly what this is and surfaces it in podcast search results.</div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">PodcastSeries Schema — Homepage + About</span><span class="badge b-search">JSON-LD</span></div>
+    <div class="copy-card-body">
+      <div style="background:#0D1117;border:1px solid rgba(126,200,122,.2);border-radius:10px;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;color:#7EC87A;overflow-x:auto">
+        &lt;script type="application/ld+json"&gt;<br>
+        {<br>
+        &nbsp;&nbsp;"@context": "https://schema.org",<br>
+        &nbsp;&nbsp;"@type": "PodcastSeries",<br>
+        &nbsp;&nbsp;"name": "Punch Your Agent",<br>
+        &nbsp;&nbsp;"description": <span style="color:#9ECBFF">"Houston's funniest real estate storytelling podcast. Real people, real stories, real chaos."</span>,<br>
+        &nbsp;&nbsp;"url": "https://punchyouragent.com",<br>
+        &nbsp;&nbsp;"genre": <span style="color:#9ECBFF">"Comedy, Real Estate, Storytelling"</span>,<br>
+        &nbsp;&nbsp;"keywords": <span style="color:#9ECBFF">"Houston real estate, funny realtor stories, home buying Houston, Houston podcast"</span>,<br>
+        &nbsp;&nbsp;"locationCreated": { "@type": "Place", "name": <span style="color:#9ECBFF">"Houston, Texas"</span> },<br>
+        &nbsp;&nbsp;"inLanguage": "en-US"<br>
+        }<br>
+        &lt;/script&gt;
+      </div>
+    </div>
+  </div>
+
+  <div class="copy-card">
+    <div class="copy-card-head"><span class="field">Open Graph Template — All Pages</span><span class="badge b-search">HTML</span></div>
+    <div class="copy-card-body">
+      <div style="background:#0D1117;border:1px solid rgba(126,200,122,.2);border-radius:10px;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;color:#7EC87A;overflow-x:auto">
+        <span style="color:#6A737D">&lt;!-- Swap in page-specific title/description/url --&gt;</span><br>
+        &lt;meta property="og:type" content="website"&gt;<br>
+        &lt;meta property="og:site_name" content=<span style="color:#9ECBFF">"Punch Your Agent"</span>&gt;<br>
+        &lt;meta property="og:title" content=<span style="color:#9ECBFF">"[Page Title]"</span>&gt;<br>
+        &lt;meta property="og:description" content=<span style="color:#9ECBFF">"[Page meta description]"</span>&gt;<br>
+        &lt;meta property="og:image" content=<span style="color:#9ECBFF">"https://punchyouragent.com/og/[page].jpg"</span>&gt;<br>
+        &lt;meta name="twitter:card" content="summary_large_image"&gt;<br>
+        &lt;meta name="twitter:title" content=<span style="color:#9ECBFF">"[Page Title]"</span>&gt;<br>
+        &lt;meta name="twitter:description" content=<span style="color:#9ECBFF">"[Page meta description]"</span>&gt;<br>
+        <span style="color:#6A737D">&lt;!-- GEO pages only --&gt;</span><br>
+        &lt;meta name="geo.region" content="US-TX"&gt;<br>
+        &lt;meta name="geo.placename" content=<span style="color:#9ECBFF">"Houston, Texas"</span>&gt;
+      </div>
+      <div class="note"><strong>OG image strategy:</strong> Each GEO page and Hall of Shame entry should have a custom OG image that looks like a show graphic — the brand characters, the neighborhood name in big type, maybe a one-line tease of the story. When people share these links, the preview card should make people click before they even read the copy.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.sidebar nav a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.sidebar nav a[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-15% 0px -75% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
